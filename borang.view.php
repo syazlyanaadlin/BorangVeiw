@@ -2,189 +2,196 @@
 <html lang="en">
 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Information Form</title>
 
-<title>Personal Information Form</title>
-
-<style>
-
-body{
-font-family:Arial;
-background:#f1f5f9;
-padding:30px;
-}
-
-.container{
-max-width:900px;
-margin:auto;
-background:white;
-padding:25px;
-border-radius:10px;
-box-shadow:0 0 10px #ccc;
-}
-
-.menu{
-text-align:right;
-margin-bottom:20px;
-}
-
-.menu a{
-text-decoration:none;
-background:#2563eb;
-color:white;
-padding:10px;
-border-radius:5px;
-margin-left:5px;
-}
-
-input,textarea{
-width:100%;
-padding:10px;
-margin-top:5px;
-margin-bottom:15px;
-box-sizing:border-box;
-}
-
-button{
-width:100%;
-padding:10px;
-background:#2563eb;
-color:white;
-border:none;
-}
-
-table{
-width:100%;
-border-collapse:collapse;
-margin-top:20px;
-}
-
-table,th,td{
-border:1px solid #ddd;
-}
-
-th,td{
-padding:10px;
-}
-
-th{
-background:#2563eb;
-color:white;
-}
-
-.error{
-color:red;
-font-size:14px;
-}
-
-</style>
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 </head>
 
-<body>
+<body class="bg-light">
 
-<div class="container">
+<div class="container mt-5">
 
-<div class="menu">
-<a href="index.php?papar=session">Session</a>
-<a href="index.php?papar=cookies">Cookies</a>
-<a href="index.php?papar=mysql">MySQL</a>
-</div>
+    <div class="card shadow p-4">
 
-<h2 align="center">Personal Information Form</h2>
+        <div class="d-flex justify-content-end gap-2 mb-4">
 
-<form action="process.php" method="POST">
+            <a href="index.php?papar=session"
+               class="btn btn-success">
+                Session
+            </a>
 
-<label>Name</label>
-<input type="text"
-name="name"
-value="<?= htmlspecialchars($data['name'] ?? '') ?>">
+            <a href="index.php?papar=cookies"
+               class="btn btn-warning">
+                Cookies
+            </a>
 
-<?php if(isset($errors['name'])): ?>
-<p class="error"><?= $errors['name'] ?></p>
-<?php endif; ?>
+            <a href="index.php?papar=mysql"
+               class="btn btn-info">
+                MySQL
+            </a>
 
-<label>Email</label>
-<input type="email"
-name="email"
-value="<?= htmlspecialchars($data['email'] ?? '') ?>">
+        </div>
 
-<?php if(isset($errors['email'])): ?>
-<p class="error"><?= $errors['email'] ?></p>
-<?php endif; ?>
+        <h2 class="text-center mb-4">
+            Personal Information Form
+        </h2>
 
-<label>Phone Number</label>
-<input type="text"
-name="phone"
-value="<?= htmlspecialchars($data['phone'] ?? '') ?>">
+        <form action="process.php" method="POST">
 
-<?php if(isset($errors['phone'])): ?>
-<p class="error"><?= $errors['phone'] ?></p>
-<?php endif; ?>
+            <div class="mb-3">
 
-<label>Message</label>
-<textarea name="message"><?= htmlspecialchars($data['message'] ?? '') ?></textarea>
+                <label class="form-label">
+                    Name
+                </label>
 
-<?php if(isset($errors['message'])): ?>
-<p class="error"><?= $errors['message'] ?></p>
-<?php endif; ?>
+                <input
+                    type="text"
+                    name="name"
+                    class="form-control"
+                    value="<?= htmlspecialchars($data['name'] ?? '') ?>">
 
-<button type="submit">
-Save Information
-</button>
+                <?php if(isset($errors['name'])): ?>
+                    <small class="text-danger">
+                        <?= $errors['name'] ?>
+                    </small>
+                <?php endif; ?>
 
-</form>
+            </div>
 
-<?php if($papar != 'mysql'): ?>
+            <div class="mb-3">
 
-<table>
+                <label class="form-label">
+                    Email
+                </label>
 
-<tr>
-<th>Name</th>
-<th>Email</th>
-<th>Phone</th>
-<th>Message</th>
-</tr>
+                <input
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    value="<?= htmlspecialchars($data['email'] ?? '') ?>">
 
-<tr>
-<td><?= htmlspecialchars($data['name'] ?? '') ?></td>
-<td><?= htmlspecialchars($data['email'] ?? '') ?></td>
-<td><?= htmlspecialchars($data['phone'] ?? '') ?></td>
-<td><?= htmlspecialchars($data['message'] ?? '') ?></td>
-</tr>
+                <?php if(isset($errors['email'])): ?>
+                    <small class="text-danger">
+                        <?= $errors['email'] ?>
+                    </small>
+                <?php endif; ?>
 
-</table>
+            </div>
 
-<?php endif; ?>
+            <div class="mb-3">
 
-<?php if($papar == 'mysql' && !empty($records)): ?>
+                <label class="form-label">
+                    Phone Number
+                </label>
 
-<table>
+                <input
+                    type="text"
+                    name="phone"
+                    class="form-control"
+                    value="<?= htmlspecialchars($data['phone'] ?? '') ?>">
 
-<tr>
-<th>ID</th>
-<th>Name</th>
-<th>Email</th>
-<th>Phone</th>
-<th>Message</th>
-</tr>
+                <?php if(isset($errors['phone'])): ?>
+                    <small class="text-danger">
+                        <?= $errors['phone'] ?>
+                    </small>
+                <?php endif; ?>
 
-<?php foreach($records as $row): ?>
+            </div>
 
-<tr>
-<td><?= $row['id'] ?></td>
-<td><?= htmlspecialchars($row['name']) ?></td>
-<td><?= htmlspecialchars($row['email']) ?></td>
-<td><?= htmlspecialchars($row['phone']) ?></td>
-<td><?= htmlspecialchars($row['message']) ?></td>
-</tr>
+            <div class="mb-3">
 
-<?php endforeach; ?>
+                <label class="form-label">
+                    Message
+                </label>
 
-</table>
+                <textarea
+                    name="message"
+                    class="form-control"
+                    rows="4"><?= htmlspecialchars($data['message'] ?? '') ?></textarea>
 
-<?php endif; ?>
+                <?php if(isset($errors['message'])): ?>
+                    <small class="text-danger">
+                        <?= $errors['message'] ?>
+                    </small>
+                <?php endif; ?>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary w-100">
+                Save Information
+            </button>
+
+        </form>
+
+        <?php if($papar != 'mysql'): ?>
+
+            <h4 class="mt-5 mb-3">
+                Stored Information
+            </h4>
+
+            <table class="table table-bordered table-striped">
+
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Message</th>
+                </tr>
+
+                <tr>
+                    <td><?= htmlspecialchars($data['name'] ?? '') ?></td>
+                    <td><?= htmlspecialchars($data['email'] ?? '') ?></td>
+                    <td><?= htmlspecialchars($data['phone'] ?? '') ?></td>
+                    <td><?= htmlspecialchars($data['message'] ?? '') ?></td>
+                </tr>
+
+            </table>
+
+        <?php endif; ?>
+
+        <?php if($papar == 'mysql' && !empty($records)): ?>
+
+            <h4 class="mt-5 mb-3">
+                MySQL Records
+            </h4>
+
+            <table class="table table-bordered table-hover">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Message</th>
+                </tr>
+
+                <?php foreach($records as $row): ?>
+
+                    <tr>
+
+                        <td><?= $row['id'] ?></td>
+
+                        <td><?= htmlspecialchars($row['name']) ?></td>
+
+                        <td><?= htmlspecialchars($row['email']) ?></td>
+
+                        <td><?= htmlspecialchars($row['phone']) ?></td>
+
+                        <td><?= htmlspecialchars($row['message']) ?></td>
+
+                    </tr>
+
+                <?php endforeach; ?>
+
+            </table>
+
+        <?php endif; ?>
+
+    </div>
 
 </div>
 
