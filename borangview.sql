@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 08, 2026 at 08:34 AM
+-- Generation Time: Dec 14, 2026 at 07:55 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -32,9 +32,17 @@ CREATE TABLE `maklumat` (
   `name` varchar(100) NOT NULL,
   `email` varchar(100) NOT NULL,
   `phone` varchar(20) NOT NULL,
-  `message` text NOT NULL,
-  `date` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+  `message` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `maklumat`
+--
+
+INSERT INTO `maklumat` (`id`, `name`, `email`, `phone`, `message`) VALUES
+(1, 'syaz', 'syaz123@gmail.com', '0116564632', 'test'),
+(2, 'iman', 'syaz155@gmail.com', '0116564631', 'saja'),
+(3, 'princess', 'prin123@gmail.com', '01245485285', 'werk');
 
 --
 -- Indexes for dumped tables
@@ -54,7 +62,7 @@ ALTER TABLE `maklumat`
 -- AUTO_INCREMENT for table `maklumat`
 --
 ALTER TABLE `maklumat`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
