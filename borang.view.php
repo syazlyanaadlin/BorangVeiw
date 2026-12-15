@@ -3,7 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Personal Information Form</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -39,7 +41,7 @@
             Personal Information Form
         </h2>
 
-        <form action="process.php" method="POST">
+        <form action="proses.php" method="POST">
 
             <div class="mb-3">
 
@@ -51,7 +53,8 @@
                     type="text"
                     name="name"
                     class="form-control"
-                    value="<?= htmlspecialchars($data['name'] ?? '') ?>">
+                    value="<?= htmlspecialchars($data['name'] ?? '') ?>"
+                    <?= !empty($data['name']) ? 'readonly' : '' ?>>
 
                 <?php if(isset($errors['name'])): ?>
                     <small class="text-danger">
@@ -71,7 +74,8 @@
                     type="email"
                     name="email"
                     class="form-control"
-                    value="<?= htmlspecialchars($data['email'] ?? '') ?>">
+                    value="<?= htmlspecialchars($data['email'] ?? '') ?>"
+                    <?= !empty($data['email']) ? 'readonly' : '' ?>>
 
                 <?php if(isset($errors['email'])): ?>
                     <small class="text-danger">
@@ -91,7 +95,8 @@
                     type="text"
                     name="phone"
                     class="form-control"
-                    value="<?= htmlspecialchars($data['phone'] ?? '') ?>">
+                    value="<?= htmlspecialchars($data['phone'] ?? '') ?>"
+                    <?= !empty($data['phone']) ? 'readonly' : '' ?>>
 
                 <?php if(isset($errors['phone'])): ?>
                     <small class="text-danger">
@@ -110,7 +115,8 @@
                 <textarea
                     name="message"
                     class="form-control"
-                    rows="4"><?= htmlspecialchars($data['message'] ?? '') ?></textarea>
+                    rows="4"
+                    <?= !empty($data['message']) ? 'readonly' : '' ?>><?= htmlspecialchars($data['message'] ?? '') ?></textarea>
 
                 <?php if(isset($errors['message'])): ?>
                     <small class="text-danger">
@@ -120,38 +126,13 @@
 
             </div>
 
-            <button type="submit"
-                    class="btn btn-primary w-100">
+            <button
+                type="submit"
+                class="btn btn-primary w-100">
                 Save Information
             </button>
 
         </form>
-
-        <?php if($papar != 'mysql'): ?>
-
-            <h4 class="mt-5 mb-3">
-                Stored Information
-            </h4>
-
-            <table class="table table-bordered table-striped">
-
-                <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Message</th>
-                </tr>
-
-                <tr>
-                    <td><?= htmlspecialchars($data['name'] ?? '') ?></td>
-                    <td><?= htmlspecialchars($data['email'] ?? '') ?></td>
-                    <td><?= htmlspecialchars($data['phone'] ?? '') ?></td>
-                    <td><?= htmlspecialchars($data['message'] ?? '') ?></td>
-                </tr>
-
-            </table>
-
-        <?php endif; ?>
 
         <?php if($papar == 'mysql' && !empty($records)): ?>
 
@@ -172,17 +153,11 @@
                 <?php foreach($records as $row): ?>
 
                     <tr>
-
                         <td><?= $row['id'] ?></td>
-
                         <td><?= htmlspecialchars($row['name']) ?></td>
-
                         <td><?= htmlspecialchars($row['email']) ?></td>
-
                         <td><?= htmlspecialchars($row['phone']) ?></td>
-
                         <td><?= htmlspecialchars($row['message']) ?></td>
-
                     </tr>
 
                 <?php endforeach; ?>

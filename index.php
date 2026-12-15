@@ -29,6 +29,11 @@ elseif ($papar == 'mysql')
         "borangview"
     );
 
+    if(!$conn)
+    {
+        die(mysqli_connect_error());
+    }
+
     $records = [];
 
     $result = mysqli_query(
@@ -46,12 +51,6 @@ elseif ($papar == 'mysql')
 
 $errors = $_SESSION['errors'] ?? [];
 unset($_SESSION['errors']);
-
-if(isset($_SESSION['old_data']))
-{
-    $data = $_SESSION['old_data'];
-    unset($_SESSION['old_data']);
-}
 
 require 'borang.view.php';
 
