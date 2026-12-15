@@ -41,7 +41,6 @@
             Personal Information Form
         </h2>
 
-        <?php if($papar != 'mysql'): ?>
 
         <form action="proses.php" method="POST">
 
@@ -55,9 +54,7 @@
                     type="text"
                     name="name"
                     class="form-control"
-                    required
-                    value="<?= htmlspecialchars($data['name'] ?? '') ?>"
-                    <?= !empty($data['name']) ? 'disabled' : '' ?>>
+                    value="<?= htmlspecialchars($data['name'] ?? '') ?>">
 
                 <?php if(isset($errors['name'])): ?>
                     <small class="text-danger">
@@ -77,9 +74,7 @@
                     type="email"
                     name="email"
                     class="form-control"
-                    required
-                    value="<?= htmlspecialchars($data['email'] ?? '') ?>"
-                    <?= !empty($data['email']) ? 'disabled' : '' ?>>
+                    value="<?= htmlspecialchars($data['email'] ?? '') ?>">
 
                 <?php if(isset($errors['email'])): ?>
                     <small class="text-danger">
@@ -99,9 +94,7 @@
                     type="text"
                     name="phone"
                     class="form-control"
-                    required
-                    value="<?= htmlspecialchars($data['phone'] ?? '') ?>"
-                    <?= !empty($data['phone']) ? 'disabled' : '' ?>>
+                    value="<?= htmlspecialchars($data['phone'] ?? '') ?>">
 
                 <?php if(isset($errors['phone'])): ?>
                     <small class="text-danger">
@@ -120,9 +113,8 @@
                 <textarea
                     name="message"
                     class="form-control"
-                    rows="4"
-                    required
-                    <?= !empty($data['message']) ? 'disabled' : '' ?>><?= htmlspecialchars($data['message'] ?? '') ?></textarea>
+                    rows="4">
+                    <?= htmlspecialchars($data['message'] ?? '') ?></textarea>
 
                 <?php if(isset($errors['message'])): ?>
                     <small class="text-danger">
@@ -140,7 +132,6 @@
 
         </form>
 
-        <?php endif; ?>
 
         <?php if($papar == 'mysql' && !empty($records)): ?>
 
