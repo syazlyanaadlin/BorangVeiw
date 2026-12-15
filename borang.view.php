@@ -41,20 +41,23 @@
             Personal Information Form
         </h2>
 
+        <?php if($papar != 'mysql'): ?>
+
         <form action="proses.php" method="POST">
 
             <div class="mb-3">
 
                 <label class="form-label">
-                    Name
+                    Name <span class="text-danger">*Reqired Name</span>
                 </label>
 
                 <input
                     type="text"
                     name="name"
                     class="form-control"
+                    required
                     value="<?= htmlspecialchars($data['name'] ?? '') ?>"
-                    <?= !empty($data['name']) ? 'readonly' : '' ?>>
+                    <?= !empty($data['name']) ? 'disabled' : '' ?>>
 
                 <?php if(isset($errors['name'])): ?>
                     <small class="text-danger">
@@ -67,15 +70,16 @@
             <div class="mb-3">
 
                 <label class="form-label">
-                    Email
+                    Email <span class="text-danger">*Required Email</span>
                 </label>
 
                 <input
                     type="email"
                     name="email"
                     class="form-control"
+                    required
                     value="<?= htmlspecialchars($data['email'] ?? '') ?>"
-                    <?= !empty($data['email']) ? 'readonly' : '' ?>>
+                    <?= !empty($data['email']) ? 'disabled' : '' ?>>
 
                 <?php if(isset($errors['email'])): ?>
                     <small class="text-danger">
@@ -88,15 +92,16 @@
             <div class="mb-3">
 
                 <label class="form-label">
-                    Phone Number
+                    Phone Number <span class="text-danger">*Required Phone Number</span>
                 </label>
 
                 <input
                     type="text"
                     name="phone"
                     class="form-control"
+                    required
                     value="<?= htmlspecialchars($data['phone'] ?? '') ?>"
-                    <?= !empty($data['phone']) ? 'readonly' : '' ?>>
+                    <?= !empty($data['phone']) ? 'disabled' : '' ?>>
 
                 <?php if(isset($errors['phone'])): ?>
                     <small class="text-danger">
@@ -109,14 +114,15 @@
             <div class="mb-3">
 
                 <label class="form-label">
-                    Message
+                    Message <span class="text-danger">*Required Message</span>
                 </label>
 
                 <textarea
                     name="message"
                     class="form-control"
                     rows="4"
-                    <?= !empty($data['message']) ? 'readonly' : '' ?>><?= htmlspecialchars($data['message'] ?? '') ?></textarea>
+                    required
+                    <?= !empty($data['message']) ? 'disabled' : '' ?>><?= htmlspecialchars($data['message'] ?? '') ?></textarea>
 
                 <?php if(isset($errors['message'])): ?>
                     <small class="text-danger">
@@ -133,6 +139,8 @@
             </button>
 
         </form>
+
+        <?php endif; ?>
 
         <?php if($papar == 'mysql' && !empty($records)): ?>
 

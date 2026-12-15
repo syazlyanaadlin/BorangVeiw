@@ -47,7 +47,7 @@ $_SESSION['message'] = $message;
 
 /* COOKIES */
 
-$cookie_time = time() + 60;
+$cookie_time = time() + 40;
 
 setcookie("name", $name, $cookie_time, "/");
 setcookie("email", $email, $cookie_time, "/");
