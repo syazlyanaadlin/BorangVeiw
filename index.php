@@ -34,22 +34,25 @@ elseif ($papar == 'mysql')
         die(mysqli_connect_error());
     }
 
-    $records = [];
-
     $result = mysqli_query(
-        $conn,
-        "SELECT * FROM maklumat ORDER BY id DESC"
-    );
+    $conn,
+    "SELECT * FROM maklumat LIMIT 1"
+);
 
-    while($row = mysqli_fetch_assoc($result))
-    {
-        $records[] = $row;
-    }
+if($row = mysqli_fetch_assoc($result))
+{
+    $data = $row;
+}
 
     mysqli_close($conn);
 }
 
 $errors = $_SESSION['errors'] ?? [];
+if(isset($_SESSION['old']))
+{
+    $data = $_SESSION['old'];
+    unset($_SESSION['old']);
+}
 unset($_SESSION['errors']);
 
 require 'borang.view.php';

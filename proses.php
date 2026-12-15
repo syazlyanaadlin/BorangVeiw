@@ -39,6 +39,7 @@ if(!empty($errors))
     $_SESSION['errors'] = $errors;
 
     header("Location: index.php");
+    $_SESSION['old'] = $_POST;
     exit();
 }
 

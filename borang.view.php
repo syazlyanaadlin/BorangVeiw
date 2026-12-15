@@ -110,11 +110,10 @@
                     Message <span class="text-danger">*Required Message</span>
                 </label>
 
-                <textarea
-                    name="message"
-                    class="form-control"
-                    rows="4">
-                    <?= htmlspecialchars($data['message'] ?? '') ?></textarea>
+<textarea
+    name="message"
+    class="form-control"
+    rows="4"><?= htmlspecialchars($data['message'] ?? '') ?></textarea>
 
                 <?php if(isset($errors['message'])): ?>
                     <small class="text-danger">
@@ -132,38 +131,6 @@
 
         </form>
 
-
-        <?php if($papar == 'mysql' && !empty($records)): ?>
-
-            <h4 class="mt-5 mb-3">
-                MySQL Records
-            </h4>
-
-            <table class="table table-bordered table-hover">
-
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Message</th>
-                </tr>
-
-                <?php foreach($records as $row): ?>
-
-                    <tr>
-                        <td><?= $row['id'] ?></td>
-                        <td><?= htmlspecialchars($row['name']) ?></td>
-                        <td><?= htmlspecialchars($row['email']) ?></td>
-                        <td><?= htmlspecialchars($row['phone']) ?></td>
-                        <td><?= htmlspecialchars($row['message']) ?></td>
-                    </tr>
-
-                <?php endforeach; ?>
-
-            </table>
-
-        <?php endif; ?>
 
     </div>
 
