@@ -34,9 +34,9 @@ elseif ($papar == 'mysql')
         die(mysqli_connect_error());
     }
 
-    $result = mysqli_query(
+$result = mysqli_query(
     $conn,
-    "SELECT * FROM maklumat LIMIT 1"
+    "SELECT * FROM maklumat WHERE id = 1"
 );
 
 if($row = mysqli_fetch_assoc($result))

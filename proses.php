@@ -74,28 +74,27 @@ if(!$conn)
 }
 
 $sql = "
-INSERT INTO maklumat (name, email, phone, message)
-VALUES (?, ?, ?, ?)
+INSERT INTO maklumat
+(id, name, email, phone, message)
+VALUES
+(1, ?, ?, ?, ?)
 ON DUPLICATE KEY UPDATE
-name=?,
-phone=?,
-message=?
+name = VALUES(name),
+email = VALUES(email),
+phone = VALUES(phone),
+message = VALUES(message)
 ";
 
 $stmt = mysqli_prepare($conn, $sql);
 
 mysqli_stmt_bind_param(
     $stmt,
-    "sssssss",
+    "ssss",
     $name,
     $email,
     $phone,
-    $message,
-    $name,
-    $phone,
     $message
 );
-
 mysqli_stmt_execute($stmt);
 
 mysqli_stmt_close($stmt);
